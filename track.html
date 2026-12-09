@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2874F0">
+<title>Track your order – ShopEasy</title>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="track-page">
+<div id="offline" class="banner banner-warn" hidden>
+  <span>Cannot reach ShopEasy. We will keep trying.</span>
+  <button class="link-btn" id="offline-retry" type="button">Retry now</button>
+</div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/" aria-label="ShopEasy home"><span class="brand-name">ShopEasy</span><span class="brand-sub">Shop. Track. Smile.</span></a>
+    <span class="grow"></span>
+    <nav class="top-links" aria-label="Primary"><a href="/">Continue shopping</a><a href="/#/orders">My Orders</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel track-search">
+    <h1>Track your order</h1>
+    <form id="track-form" class="track-form" autocomplete="off">
+      <label for="tid" class="sr-only">Tracking ID</label>
+      <input id="tid" name="tid" placeholder="Enter Tracking ID, e.g. SHP-2026-AB3K" maxlength="13" autocapitalize="characters" spellcheck="false" aria-describedby="tid-err">
+      <button class="btn btn-blue" type="submit">Track</button>
+    </form>
+    <p class="field-err" id="tid-err" role="alert"></p>
+  </section>
+  <div id="result"></div>
+  <section class="panel" id="recent" hidden>
+    <h2 class="panel-title">Your recent orders</h2>
+    <div id="recent-list" class="recent-list"></div>
+  </section>
+</main>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script src="/js/tracker.js"></script>
+</body>
+</html>

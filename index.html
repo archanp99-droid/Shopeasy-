@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2874F0">
+<title>ShopEasy – Online Shopping, Cart and Order Tracking</title>
+<meta name="description" content="Shop mobiles, electronics, fashion, home and appliances. Track every order live.">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div id="offline" class="banner banner-warn" hidden>
+  <span id="offline-msg">You are offline or the server is not reachable.</span>
+  <button class="link-btn" id="offline-retry" type="button">Retry</button>
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn only-mobile" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" type="button">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="#/" aria-label="ShopEasy home"><span class="brand-name">ShopEasy</span><span class="brand-sub">Shop. Track. Smile.</span></a>
+    <form class="search" id="search-form" role="search" autocomplete="off">
+      <input id="search-input" type="search" placeholder="Search for products, brands and more" aria-label="Search products" maxlength="60" aria-autocomplete="list" aria-controls="suggest">
+      <button type="submit" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      <ul class="suggest" id="suggest" role="listbox" hidden></ul>
+    </form>
+    <nav class="top-links" aria-label="Primary">
+      <a href="#/orders">My Orders</a>
+      <a href="/track.html">Track Order</a>
+      <a href="#/admin" class="hide-mobile">Admin</a>
+    </nav>
+    <a class="cart-link" href="#/cart" aria-label="Cart">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg>
+      <span class="hide-mobile">Cart</span><span class="badge" id="cart-badge" hidden>0</span>
+    </a>
+  </div>
+  <nav class="catbar" id="catbar" aria-label="Categories"></nav>
+</header>
+
+<div class="drawer-scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">Hello, shopper</div>
+  <a href="#/">Home</a><a href="#/cart">My Cart</a><a href="#/orders">My Orders</a><a href="/track.html">Track Order</a><a href="#/admin">Admin</a>
+  <div class="drawer-sub">Shop by category</div>
+  <div id="drawer-cats"></div>
+</aside>
+
+<main id="view" tabindex="-1"></main>
+
+<div class="modal-scrim" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" id="modal-close" aria-label="Close" type="button">&times;</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script src="/js/app.js"></script>
+</body>
+</html>
